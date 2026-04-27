@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InfoType {
+  DISCOUNT
+  UPDATE
+  ROADMAP
+}
+
+model GameInfo {
+  id             String   @id @default(cuid())
+  type           InfoType
+  title          String
+  content        String   @db.Text
+  summary        String?
+  source         String
+  url            String
+  publishedAt    DateTime
+  relevanceScore Int      @default(0)
+  createdAt      DateTime @default(now())
+}
+
+model DailyReport {
+  id        String   @id @default(cuid())
+  date      DateTime @unique
+  content   String   @db.Text
+  stats     Json     // { discount: n, update: n, roadmap: n }
+  sentAt    DateTime?
+}
